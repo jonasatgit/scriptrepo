@@ -134,29 +134,53 @@ $listOfPerformanceCounters = @(
     'SMS MP LocationMgr\DP Requests/second', # SMS Management Point Location Manager location requests for a DP. Helpful to monitor the number of DP requests per second.
     'SMS MP LocationMgr\MP Requests/second', # SMS Management Point Location Manager location requests for a MP. Helpful to monitor the number of MP requests per second.
     'SMS MP LocationMgr\WSUS Requests/second' # SMS Management Point Location Manager location requests for a WSUS. Helpful to monitor the number of WSUS requests per second.
+    'SMS MP State Message\Messages/second' # SMS Management Point State Message component. Helpful to monitor the number of messages processed per second.
+    'SMS MP Registration\Requests Failed/second' # SMS Management Point Registration component. Helpful to monitor the number of failed registration requests per second.
+    'SMS MP Registration\Requests Processed/second' # SMS Management Point Registration component. Helpful to monitor the number of processed registration requests per second.
+    'SMS MP Policy Manager\PA Requests/second' # SMS Management Point Policy Manager component. Helpful to monitor the number of PA requests per second.
+    'SMS MP Get CI Document\Requests Failed/second' # SMS Management Point Get CI Document component. Helpful to monitor the number of failed requests per second.
+    'SMS MP Get CI Document\Requests/second' # SMS Management Point Get CI Document component. Helpful to monitor the number of processed requests per second.
+    'SMS MP Get Policy\Requests Failed/second' # SMS Management Point Get Policy component. Helpful to monitor the number of failed requests per second.
+    'SMS MP Get Policy\Requests/second' # SMS Management Point Get Policy component. Helpful to monitor the number of processed requests per second.
+    'SMS MP Hinv Retry Mgr\Total Reports/sec' # SMS Management Point Hinv Retry Manager component. Helpful to monitor the total number of reports per second.
+    'SMS MP Hinv Mgr\Total Reports/sec' # SMS Management Point Hinv Manager component. Helpful to monitor the total number of reports per second.
+    'Application Request Routing Cache(*)\Miss Requests / Sec' # Microsoft Connected Cache. Requests that could not be servced from cache right away and require the MCC to download data from INternet
+    'Application Request Routing Cache(*)\Hit Requests / Sec' # Microsoft Connected Cache. Requests that could be servced from cache right away
+    'HTTP Service Request Queues(*)\CurrentQueueSize' # HTTP Service Request Queues current queue size
+    'HTTP Service Request Queues(*)\MaxQueueItemAge' # HTTP Service Request Queues max queue item age
+    'HTTP Service Request Queues(*)\RejectedRequests' # HTTP Service
 )
 
 
 # Install the required modules and connect to Azure
-if (Get-Module -ListAvailable -Name Az.Accounts -ErrorAction SilentlyContinue) {
+if (Get-Module -ListAvailable -Name Az.Accounts -ErrorAction SilentlyContinue) 
+{
     Write-Host "Az.Accounts module is already installed" -ForegroundColor Green
-} else {
+} 
+else 
+{
     Write-Host "Installing Az.Accounts module" -ForegroundColor Green
     Install-Module -Name Az.Accounts -Force -AllowClobber -Scope CurrentUser -Repository PSGallery -ErrorAction Stop
 }
 
-if (Get-Module -ListAvailable -Name Az.Monitor -ErrorAction SilentlyContinue) {
+if (Get-Module -ListAvailable -Name Az.Monitor -ErrorAction SilentlyContinue) 
+{
     Write-Host "Az.Monitor module is already installed" -ForegroundColor Green
-} else {
+} 
+else 
+{
     Write-Host "Installing Az.Monitor module" -ForegroundColor Green
     Install-Module -Name Az.Monitor -Force -AllowClobber -Scope CurrentUser -Repository PSGallery -ErrorAction Stop
 }
 
 # Connect to Azure
 $azContext = Get-AzContext -ErrorAction SilentlyContinue
-If ($azContext) { 
+If ($azContext) 
+{ 
     Write-Host "You are already connected to Azure with: $($azContext.Account.Id)" -ForegroundColor Green
-} else {
+} 
+else 
+{
     Write-Host "Connecting to Azure" -ForegroundColor Green
     Connect-AzAccount -ErrorAction Stop
 }
