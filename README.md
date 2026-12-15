@@ -1,3 +1,9 @@
+# Content\Invoke-RepairMCC.ps1
+Restarts a stalled Microsoft Connected Cache setup when the last DoincSetup.log line contains
+`Disposing of Manager Microsoft.Web.Administration.ServerManager`. Reads the log location from
+the distribution point registry and reruns the last logged PowerShell setup command with `-MTA`.
+Run locally as administrator.
+
 # Collections\Get-ConfigMgrCollectionEvalTimes.ps1
 Script to visualize the last ConfigMgr collection evaluations in a GridView by parsing the colleval.log and colleval.lo_ files
 
