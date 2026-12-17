@@ -146,9 +146,11 @@ $listOfPerformanceCounters = @(
     'SMS MP Hinv Mgr\Total Reports/sec' # SMS Management Point Hinv Manager component. Helpful to monitor the total number of reports per second.
     'Application Request Routing Cache(*)\Miss Requests / Sec' # Microsoft Connected Cache. Requests that could not be servced from cache right away and require the MCC to download data from INternet
     'Application Request Routing Cache(*)\Hit Requests / Sec' # Microsoft Connected Cache. Requests that could be servced from cache right away
+    'Application Request Routing Server(*)\Bytes Sent / Sec' # Application Request Routing Server bytes sent per second
+    'Application Request Routing Server(*)\Bytes Received / Sec' # Application Request Routing Server bytes received per second
     'HTTP Service Request Queues(*)\CurrentQueueSize' # HTTP Service Request Queues current queue size
     'HTTP Service Request Queues(*)\MaxQueueItemAge' # HTTP Service Request Queues max queue item age
-    'HTTP Service Request Queues(*)\RejectedRequests' # HTTP Service
+    'HTTP Service Request Queues(*)\RejectedRequests' # HTTP Service Request Queues rejected requests
 )
 
 
